@@ -29,7 +29,6 @@ class TaskUpdateView(generic.UpdateView):
 
 class TaskDeleteView(generic.DeleteView):
     model = Task
-    form_class = TaskForm
     success_url = reverse_lazy("todo:task-list")
 
 
@@ -60,5 +59,4 @@ class TagUpdateView(generic.UpdateView):
 
 class TagDeleteView(generic.DeleteView):
     model = Tag
-    fields = ["name"]
     success_url = reverse_lazy("todo:tag-list")
