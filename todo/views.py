@@ -10,8 +10,10 @@ class TaskListView(generic.ListView):
     model = Task
     context_object_name = "tasks"
     success_url = reverse_lazy("todo:task-list")
+
     def get_queryset(self):
-        queryset = Task.objects.prefetch_related("tags").order_by("is_done", "-created_at")
+        queryset = (Task.objects.prefetch_related("tags")
+                    .order_by("is_done", "-created_at"))
         return queryset
 
 
